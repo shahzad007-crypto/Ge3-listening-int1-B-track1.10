@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Shahzad - UTAS Ibra - IELTS Exam</title>
+    <style>
+        :root {
+            --oman-maroon: #800000;
+            --oman-gold: #D4AF37;
+            --oman-white: #FFFFFF;
+            --oman-grey: #f4f4f4;
+            --text-dark: #333;
+            --error-red: #d32f2f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--oman-grey);
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        #app-container {
+            width: 95%;
+            max-width: 900px;
+            background: var(--oman-white);
+            margin: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--oman-maroon);
+            overflow: hidden;
+            position: relative;
+        }
+
+        header {
+            background: var(--oman-maroon);
+            color: var(--oman-white);
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 { margin: 0; font-size: 1.2rem; color: var(--oman-gold); letter-spacing: 1px; }
+        header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9; }
+        
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            width: 100%;
+        }
+        #progress-fill {
+            height: 100%;
+            background: var(--oman-gold);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .screen {
+            padding: 40px;
+            display: none;
+        }
+        .screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+        .cover-page {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .omani-crest { font-size: 5rem; margin-bottom: 20px; cursor: pointer; transition: transform 0.2s; }
+        .omani-crest:active { transform: scale(0.9); }
+
+        .institute-name { font-size: 1.8rem; font-weight: 800; color: var(--oman-maroon); margin-bottom: 10px; }
+        .academic-year { font-size: 1.1rem; color: var(--oman-gold); font-weight: bold; margin-bottom: 40px; }
+        .exam-title { font-size: 2.2rem; margin-bottom: 30px; border-bottom: 2px solid var(--oman-gold); display: inline-block; padding-bottom: 10px; }
+        
+        .section-header {
+            background: #f8f1e6;
+            padding: 20px;
+            border-left: 8px solid var(--oman-gold);
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .section-header h2 { margin: 0; color: var(--oman-maroon); font-size: 1.4rem; }
+        .audio-hint { 
+            background: var(--oman-maroon);
+            color: white;
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .question-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .question-item {
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .choice-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 8px;
+        }
+        .choice-label:hover { background: #fffde7; }
+        input[type="radio"] { margin-right: 12px; cursor: pointer; }
+
+        .text-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .text-input:focus { border-color: var(--oman-maroon); }
+
+        .nav-footer {
+            margin-top: 40px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            background: var(--oman-maroon);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #600000; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        .result-card { text-align: center; padding: 20px; }
+        .band-score { font-size: 6rem; color: var(--oman-maroon); font-weight: 900; margin: 0; }
+        .final-bold { font-weight: bold; font-size: 1.6rem; margin: 15px 0; color: var(--text-dark); }
+        .raw-score-box { background: #eee; padding: 10px 20px; display: inline-block; border-radius: 8px; }
+
+        .review-section {
+            text-align: left;
+            margin-top: 40px;
+            background: #fafafa;
+            padding: 25px;
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #lockout-msg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); color: white;
+            display: none; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 1000; text-align: center;
+        }
+
+        .teacher-reset-hint { font-size: 0.7rem; color: #ccc; margin-top: 20px; cursor: default; }
+    </style>
+</head>
+<body>
+
+<div id="lockout-msg">
+    <div style="font-size: 4rem;" id="lockout-icon" onclick="handleResetAttempt()">🛑</div>
+    <h1>SESSION LOCKED</h1>
+    <p>This exam allows only one attempt per session.</p>
+    <p><small>(Teacher can tap icon 5 times to unlock)</small></p>
+</div>
+
+<div id="app-container">
+    <header>
+        <h1>SQU BUSINESS SEMINAR: RETAIL PSYCHOLOGY</h1>
+        <p>Muhammad Shahzad_UTAS_Ibra _ 2025-2026</p>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+    </header>
+
+    <!-- COVER SCREEN -->
+    <div id="start-screen" class="screen active">
+        <div class="cover-page">
+            <div class="omani-crest">🇴🇲</div>
+            <div class="institute-name">UTAS - IBRA CAMPUS</div>
+            <div class="academic-year">Academic Year 2025-2026</div>
+            <h2 class="exam-title">IELTS LISTENING ASSESSMENT</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;"><strong>Course Lecturer:</strong> Muhammad Shahzad</p>
+            
+            <div style="background: #f8f1e6; padding: 20px; border-radius: 8px; margin: 20px auto; max-width: 600px; text-align: left; border: 1px solid var(--oman-gold);">
+                <p><strong>Examination Protocol:</strong></p>
+                <ul>
+                    <li>The lecturer will manage the audio playback for the class.</li>
+                    <li>Note the <strong>Track Segments</strong> listed at the top of each section.</li>
+                    <li>Ensure all questions in a section are answered before moving forward.</li>
+                    <li>You cannot go back once a section is submitted.</li>
+                </ul>
+            </div>
+
+            <button class="btn" id="begin-btn">BEGIN EXAMINATION</button>
+        </div>
+    </div>
+
+    <!-- EXAM SCREEN -->
+    <div id="exam-screen" class="screen">
+        <div id="section-container"></div>
+        <div class="nav-footer">
+            <button class="btn" id="next-section-btn">Submit Section & Proceed</button>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen" class="screen">
+        <div class="result-card">
+            <div class="omani-crest" id="result-crest">🇴🇲</div>
+            <h2 style="color: var(--oman-maroon);">Final Assessment Result</h2>
+            <div class="band-score" id="band-display">0.0</div>
+            
+            <p class="final-bold">IELTS Band Score: <span id="band-val">0.0</span> / 9.0</p>
+            <div class="raw-score-box">
+                <p class="final-bold" style="margin: 0;">Raw Score: <span id="score-display">0</span> / 25</p>
+            </div>
+            
+            <div class="review-section" id="review-display"></div>
+            
+            <div style="margin-top: 30px;">
+                <button class="btn" onclick="location.reload()">Return to Cover Page</button>
+            </div>
+            <div class="teacher-reset-hint">Admin: Tap crest 5 times to reset attempt</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const examData = [
+        {
+            title: "Section 1: Introduction & Methodology",
+            hints: "Lecturer Playback: 0:00 to 1:18",
+            questions: [
+                { id: 1, text: "1. Topic: Differences between how men and women ________.", a: "shop", type: "text" },
+                { id: 2, text: "2. The lecturer mentions a study titled: 'Men Buy, Women ________'.", a: "Shop", type: "text" },
+                { id: 3, text: "3. Total number of consumers interviewed: ________", a: "1200", type: "text" },
+                { id: 4, text: "4. Data was collected via ________ interviews.", a: "telephone", type: "text" },
+                { id: 5, text: "5. The study focused on consumers from which country?", options: ["United Kingdom", "United States", "Oman"], a: 1, type: "choice" },
+                { id: 6, text: "6. Researchers asked about interaction with ________ employees.", a: "store", type: "text" },
+                { id: 7, text: "7. The lecturer speaks in ________ terms, not about every individual.", a: "general", type: "text" },
+                { id: 8, text: "8. The survey also looked at consumer ________ to specific stores.", a: "loyalty", type: "text" }
+            ]
+        },
+        {
+            title: "Section 2: Goals & Personal Experiences",
+            hints: "Lecturer Playback: 1:18 to 2:45",
+            questions: [
+                { id: 9, text: "9. For men, the goal of shopping is usually to ________ an item.", options: ["Compare", "Purchase", "Examine"], a: 1, type: "choice" },
+                { id: 10, text: "10. For women, shopping is often about the ________ of the process.", a: "experience", type: "text" },
+                { id: 11, text: "11. Amal mentions that her ________ brother hates shopping with her.", a: "twin", type: "text" },
+                { id: 12, text: "12. Amal's brother prefers to leave the store as ________ as possible.", a: "fast", type: "text" },
+                { id: 13, text: "13. Shopping is described as a ________ or task for men.", a: "chore", type: "text" },
+                { id: 14, text: "14. Men often have a specific ________ in mind before entering.", a: "item", type: "text" },
+                { id: 15, text: "15. Women go in, walk around, and look at ________ items.", a: "many", type: "text" },
+                { id: 16, text: "16. Women enjoy the process of ________ different items.", a: "comparing", type: "text" }
+            ]
+        },
+        {
+            title: "Section 3: Frustrations & Sales Associates",
+            hints: "Lecturer Playback: 2:45 to End (4:10)",
+            questions: [
+                { id: 17, text: "17. A major frustration for men is finding a ________.", options: ["Sales clerk", "Parking spot", "Receipt"], a: 1, type: "choice" },
+                { id: 18, text: "18. Men are upset when an item is ________ of stock.", a: "out", type: "text" },
+                { id: 19, text: "19. Men dislike ________ lines at the cash register.", a: "long", type: "text" },
+                { id: 20, text: "20. Women are frustrated if they cannot find a ________ associate.", a: "sales", type: "text" },
+                { id: 21, text: "21. Women dislike associates who lack ________ knowledge.", a: "product", type: "text" },
+                { id: 22, text: "22. Men leave if the clerk doesn't help them find an item ________.", a: "efficiently", type: "text" },
+                { id: 23, text: "23. Women leave if the associate is not ________.", a: "polite", type: "text" },
+                { id: 24, text: "24. Women value building a ________ with the staff.", a: "relationship", type: "text" },
+                { id: 25, text: "25. The study concludes there are distinct ________ differences.", a: "gender", type: "text" }
+            ]
+        }
+    ];
+
+    let currentSectionIdx = 0;
+    let userAnswers = {};
+    let resetClicks = 0;
+
+    const beginBtn = document.getElementById('begin-btn');
+    const startScreen = document.getElementById('start-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const resultCrest = document.getElementById('result-crest');
+    const lockoutIcon = document.getElementById('lockout-icon');
+
+    // Simple lockout check
+    if (localStorage.getItem('ielts_final_lockout') === 'active') {
+        document.getElementById('lockout-msg').style.display = 'flex';
+    }
+
+    beginBtn.onclick = () => {
+        startScreen.classList.remove('active');
+        examScreen.classList.add('active');
+        renderSection();
+        window.onbeforeunload = () => "Warning: Refreshing will lock your exam!";
+    };
+
+    function renderSection() {
+        const section = examData[currentSectionIdx];
+        const container = document.getElementById('section-container');
+        
+        let html = `
+            <div class="section-header">
+                <h2>${section.title}</h2>
+                <div class="audio-hint">🔈 ${section.hints}</div>
+            </div>
+            <div class="question-group">
+        `;
+
+        section.questions.forEach(q => {
+            html += `<div class="question-item"><span class="question-text">${q.text}</span>`;
+            
+            if (q.type === 'choice') {
+                q.options.forEach((opt, idx) => {
+                    const checked = userAnswers[q.id] === idx ? 'checked' : '';
+                    html += `
+                        <label class="choice-label">
+                            <input type="radio" name="q_${q.id}" value="${idx}" ${checked}>
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+            } else {
+                const val = userAnswers[q.id] || '';
+                html += `<input type="text" class="text-input" name="q_${q.id}" value="${val}" placeholder="Type your answer...">`;
+            }
+            html += `</div>`;
+        });
+
+        html += `</div>`;
+        container.innerHTML = html;
+
+        document.getElementById('progress-fill').style.width = `${((currentSectionIdx + 1) / 3) * 100}%`;
+        const nextBtn = document.getElementById('next-section-btn');
+        nextBtn.innerText = currentSectionIdx === 2 ? "Finalize & Submit Exam" : "Submit Section & Proceed";
+    }
+
+    document.getElementById('next-section-btn').onclick = () => {
+        saveAnswers();
+        if (currentSectionIdx < 2) {
+            currentSectionIdx++;
+            renderSection();
+            window.scrollTo(0, 0);
+        } else {
+            calculateFinalScore();
+        }
+    };
+
+    function saveAnswers() {
+        const currentQuestions = examData[currentSectionIdx].questions;
+        currentQuestions.forEach(q => {
+            if (q.type === 'choice') {
+                const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                if (selected) userAnswers[q.id] = parseInt(selected.value);
+            } else {
+                const input = document.querySelector(`input[name="q_${q.id}"]`);
+                if (input) userAnswers[q.id] = input.value.trim();
+            }
+        });
+    }
+
+    function calculateFinalScore() {
+        let score = 0;
+        let reviewHtml = "<h3 style='border-bottom: 2px solid var(--oman-gold); padding-bottom: 10px;'>Detailed Review</h3>";
+        
+        examData.forEach(section => {
+            section.questions.forEach(q => {
+                let userVal = userAnswers[q.id];
+                let isCorrect = false;
+                let displayUser = userVal || "[No Answer]";
+                let displayCorrect = q.a;
+
+                if (q.type === 'choice') {
+                    isCorrect = userVal === q.a;
+                    displayUser = userVal !== undefined ? q.options[userVal] : "[No Answer]";
+                    displayCorrect = q.options[q.a];
+                } else {
+                    isCorrect = userVal?.toLowerCase() === q.a.toLowerCase();
+                }
+
+                if (isCorrect) score++;
+
+                reviewHtml += `
+                    <div style="margin-bottom:15px; padding:10px; border-bottom:1px solid #eee;">
+                        <strong>Q${q.id}:</strong> ${q.text}<br>
+                        Your Answer: <span style="color:${isCorrect?'green':'red'}">${displayUser}</span>
+                        ${!isCorrect ? ` | Correct: <strong style='color:green;'>${displayCorrect}</strong>` : ''}
+                    </div>
+                `;
+            });
+        });
+
+        localStorage.setItem('ielts_final_lockout', 'active');
+        window.onbeforeunload = null;
+
+        const band = getBand(score);
+        document.getElementById('exam-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        document.getElementById('band-display').innerText = band;
+        document.getElementById('band-val').innerText = band;
+        document.getElementById('score-display').innerText = score;
+        document.getElementById('review-display').innerHTML = reviewHtml;
+    }
+
+    function getBand(s) {
+        if (s >= 23) return "7.5";
+        if (s >= 20) return "7.0";
+        if (s >= 17) return "6.5";
+        if (s >= 14) return "6.0";
+        if (s >= 11) return "5.5";
+        if (s >= 8) return "5.0";
+        return "4.5";
+    }
+
+    // TEACHER RESET LOGIC
+    function handleResetAttempt() {
+        resetClicks++;
+        if (resetClicks >= 5) {
+            const code = prompt("Enter Teacher Reset Code:");
+            if (code === "1234") {
+                localStorage.removeItem('ielts_final_lockout');
+                alert("Exam Reset Successfully. The page will now reload.");
+                location.reload();
+            } else {
+                alert("Incorrect Code.");
+                resetClicks = 0;
+            }
+        }
+    }
+
+    resultCrest.onclick = handleResetAttempt;
+    lockoutIcon.onclick = handleResetAttempt;
+
+</script>
+
+</body>
+</html>
